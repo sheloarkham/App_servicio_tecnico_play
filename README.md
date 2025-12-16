@@ -629,7 +629,7 @@ Propiedades:
 
 ### 🗂️ Tablero de Trello
 
-**Link del tablero:** [https://trello.com/b/XXXXXXXX/app-servicio-tecnico](https://trello.com/b/XXXXXXXX/app-servicio-tecnico)
+**Link del tablero:** [[https://trello.com/b/XXXXXXXX/app-servicio-tecnico](https://trello.com/b/XXXXXXXX/app-servicio-tecnico)](https://trello.com/b/X6Wb6Zgp/mi-tablero-de-trello)
 
 ### Estructura del Tablero
 
