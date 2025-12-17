@@ -76,7 +76,7 @@ class EstadoSolicitudTest {
         val estado = EstadoSolicitud.COMPLETADO
 
         // Then
-        assertEquals("Ícono debe ser círculo verde", "🟢", estado.icono)
+        assertEquals("Ícono debe ser check verde", "✅", estado.icono)
         assertEquals("Texto debe ser Completado", "Completado", estado.texto)
     }
 
@@ -86,7 +86,7 @@ class EstadoSolicitudTest {
         val estado = EstadoSolicitud.CANCELADO
 
         // Then
-        assertEquals("Ícono debe ser círculo rojo", "🔴", estado.icono)
+        assertEquals("Ícono debe ser X roja", "❌", estado.icono)
         assertEquals("Texto debe ser Cancelado", "Cancelado", estado.texto)
     }
 
