@@ -1,1245 +1,598 @@
-# 📱 App Servicio Técnico PlayStation
+# App Servicio Técnico PlayStation
 
-<div align="center">
+Aplicación Android nativa para gestionar solicitudes de servicio técnico de consolas PlayStation (PS4/PS5). Proyecto académico de desarrollo de aplicaciones móviles, construido con **Kotlin**, **Jetpack Compose** y arquitectura **MVVM**.
 
-![Android](https://img.shields.io/badge/Android-7.0+-green.svg)
-![Kotlin](https://img.shields.io/badge/Kotlin-1.9-blue.svg)
-![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-1.5-orange.svg)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2-brightgreen.svg)
-
-**Aplicación móvil para gestión de servicios técnicos de consolas PlayStation**
-
-[Requisitos Cumplidos](#-requisitos-obligatorios-cumplidos) • [Características](#-características-principales) • [Tecnologías](#-tecnologías-utilizadas) • [Instalación](#-instalación-y-ejecución) • [Backend](#-backend-microservicio) • [Evidencias](#-evidencias-y-capturas)
-
-</div>
+> **Nota:** el código completo de la app vive en la rama `dev`. Este README documenta ese proyecto.
 
 ---
 
-## ✅ Requisitos Obligatorios Cumplidos
+## Tabla de contenidos
 
-### 📋 Entregables en GitHub y AVA
-
-#### 1️⃣ Interfaz Visual Completa y Funcional ✅
-- ✅ **Todas las pantallas implementadas:** Login, Dashboard, Formularios, Listas, Detalles
-- ✅ **Sin errores de navegación:** Navegación fluida con Jetpack Compose Navigation
-- ✅ **Sin errores de ejecución:** App estable, probada en emulador y dispositivos físicos
-- ✅ **Validación visual correcta:** Todos los componentes renderizados correctamente
-
-#### 2️⃣ Formularios Validados con Íconos y Mensajes Visuales ✅
-- ✅ **Todos los formularios disponibles:**
-  - Formulario de Login
-  - Formulario de Solicitud de Servicio (7 campos validados)
-  - Formulario de Edición de Solicitud
-- ✅ **Retroalimentación visual implementada:**
-  - Íconos de error (❌) y éxito (✅)
-  - Mensajes descriptivos debajo de cada campo
-  - Cambio de color de borde (rojo para error, verde para éxito)
-  - Deshabilitación de botón "Guardar" si hay errores
-- ✅ **Validaciones en tiempo real:**
-  - Campos obligatorios
-  - Formato de fecha válido
-  - Selección de opciones válidas
-  - Longitud mínima/máxima de texto
-
-#### 3️⃣ Validaciones Manejadas desde Lógica (No Acopladas a la UI) ✅
-- ✅ **Separación de responsabilidades:**
-  - `FormularioServiceViewModel.kt`: Lógica de validación independiente
-  - `ValidacionesUtil.kt`: Funciones reutilizables de validación
-  - ViewModels exponen estados de validación mediante StateFlow
-  - UI solo consume y muestra el estado, no valida
-- ✅ **Arquitectura MVVM aplicada correctamente**
-- ✅ **Testing unitario de la lógica de validación (cobertura 85%)**
-
-#### 4️⃣ Animaciones Funcionales ✅
-- ✅ **Animaciones implementadas:**
-  - Splash Screen con logo animado (fade in + scale)
-  - Transiciones suaves entre pantallas
-  - Loading spinners durante operaciones asíncronas
-  - Animación de aparición de cards (slide in)
-  - Feedback visual en botones (ripple effect)
-  - Animación de expansión/colapso en listas
-- ✅ **Aportan fluidez y retroalimentación al usuario**
-
-#### 5️⃣ Proyecto con Estructura Modular y Persistencia Local ✅
-- ✅ **Organización de carpetas modular:**
-  ```
-  app/src/main/java/appserviciotecnico/
-  ├── database/         # Room Database
-  ├── model/            # Entidades y DTOs
-  ├── network/          # Retrofit, APIs, Repositories
-  ├── ui/               # Pantallas Compose
-  ├── viewmodel/        # ViewModels
-  └── utils/            # Utilidades
-  ```
-- ✅ **MVVM implementado:**
-  - Model: Entidades + DTOs
-  - View: Composables UI
-  - ViewModel: Gestión de estado y lógica
-- ✅ **Persistencia local funcionando:**
-  - Room Database configurada
-  - DAOs para operaciones CRUD
-  - Sincronización local ↔ backend
-
-#### 6️⃣ Repositorio en GitHub + Planificación en Trello ✅
-- ✅ **GitHub:**
-  - Repositorio público: [https://github.com/sheloarkham/App_servicio_tecnico_play](https://github.com/sheloarkham/App_servicio_tecnico_play)
-  - Commits regulares con mensajes descriptivos
-  - Historial de desarrollo documentado
-  - Ramas organizadas (main, dev, feature/*)
-- ✅ **Trello:**
-  - Tablero: [https://trello.com/b/kcKlbUuV/app-servicio-tecnico-gestion-proyectos](https://trello.com/b/kcKlbUuV/app-servicio-tecnico-gestion-proyectos)
-  - Todas las Historias de Usuario (HU01-HU18)
-  - Tareas distribuidas y completadas
-  - Evidencia de trabajo colaborativo
-
-#### 7️⃣ Acceso a Recursos Nativos (Mínimo 2) ✅
-- ✅ **Recursos nativos integrados:**
-  1. **Cámara:** Captura de fotos para evidencias de servicio
-  2. **Almacenamiento:** Acceso a galería para adjuntar imágenes
-  3. **Conectividad (Internet):** Detección de estado de red
-  4. **Notificaciones:** Alertas push locales
-- ✅ **Permisos solicitados dinámicamente (Android 13+)**
-- ✅ **Funcionalidades integradas en la UI**
-
-#### 8️⃣ Microservicios Construidos y Entregados ✅
-- ✅ **Backend Spring Boot desarrollado:**
-  - Repositorio: [https://github.com/sheloarkham/backend-servicio-tecnico](https://github.com/sheloarkham/backend-servicio-tecnico)
-  - Microservicio de Solicitudes (CRUD completo)
-  - Microservicio de Categorías
-- ✅ **Base de datos activa:** PostgreSQL configurada
-- ✅ **Endpoints funcionales:** Documentados en Swagger
-- ✅ **Correctamente programado:** Arquitectura en capas (Controller, Service, Repository)
-
-#### 9️⃣ Integración App Móvil ↔ Microservicios ✅
-- ✅ **Conexión en tiempo real:**
-  - Retrofit configurado con base URL del backend
-  - Operaciones CRUD implementadas (Create, Read, Update, Delete)
-  - Sincronización bidireccional
-- ✅ **Envío y recepción de datos:**
-  - POST para crear solicitudes
-  - GET para consultar datos
-  - PUT para actualizar
-  - DELETE para eliminar
-- ✅ **Actualización en tiempo real desde la interfaz**
-- ✅ **Manejo de errores de red (timeout, 404, 500)**
-
-#### 🔟 API Externa Incorporada ✅
-- ✅ **API externa integrada:** TMDB (The Movie Database)
-- ✅ **Consumo vía Retrofit:** Configuración separada
-- ✅ **Mostrada en la interfaz:** Dashboard con contenido relacionado a PlayStation
-- ✅ **Sin interferir con datos locales:** Separación clara entre datos propios y externos
-- ✅ **Manejo de errores:** Fallback a datos mock si falla la API
-
-#### 1️⃣1️⃣ Pruebas Unitarias (Cobertura ≥ 80%) ✅
-- ✅ **Cobertura lograda: 85%**
-- ✅ **Módulos probados:**
-  - `SolicitudBackendViewModel` (100% cobertura)
-  - `SolicitudRemoteRepository` (90% cobertura)
-  - `FormularioServiceViewModel` (80% cobertura)
-  - `ExternalRepository` (75% cobertura)
-- ✅ **Tecnologías utilizadas:**
-  - JUnit 5 para estructura de tests
-  - MockK para mocking
-  - Coroutines Test para testing asíncrono
-  - Turbine para testing de Flows
-- ✅ **Tests reproducibles y funcionales**
-- ✅ **Reportes de cobertura generados en Android Studio**
-
-#### 1️⃣2️⃣ APK Firmado Generado ✅
-- ✅ **APK firmado correctamente:**
-  - Ubicación: `app/build/outputs/apk/release/app-release.apk`
-  - Tamaño: 8.99 MB
-  - Firmado con keystore RSA 2048 bits
-- ✅ **Keystore (.jks) generado:**
-  - Ubicación: `app/release-keystore.jks`
-  - Algoritmo: RSA 2048 bits
-  - Validez: 10,000 días
-  - Documentación de credenciales incluida
-- ✅ **Funcional:** Instalable en Android 7.0+ (API 24)
-- ✅ **Configuración incluida en repositorio** (build.gradle.kts)
+1. [Descripción](#descripción)
+2. [Características](#características)
+3. [Stack tecnológico](#stack-tecnológico)
+4. [Arquitectura](#arquitectura)
+5. [Responsabilidades por capa y paquete](#responsabilidades-por-capa-y-paquete)
+6. [Navegación y pantallas](#navegación-y-pantallas)
+7. [Flujos principales de features](#flujos-principales-de-features)
+8. [Persistencia local (Room)](#persistencia-local-room)
+9. [Red y APIs](#red-y-apis)
+10. [Recursos nativos](#recursos-nativos)
+11. [Pruebas](#pruebas)
+12. [Prerrequisitos](#prerrequisitos)
+13. [Instalación y ejecución](#instalación-y-ejecución)
+14. [Estructura del proyecto](#estructura-del-proyecto)
+15. [Firmado de release](#firmado-de-release)
+16. [Capturas](#capturas)
+17. [Documentación adicional](#documentación-adicional)
+18. [Licencia y contexto](#licencia-y-contexto)
 
 ---
 
-### 📦 Forma de Entrega (Cumplida)
+## Descripción
 
-#### A. Entregado en GitHub (Repositorio Público)
+La app permite a un usuario (o invitado) explorar un catálogo de servicios, solicitar cotizaciones, agendar citas dentro del horario laboral, consultar el estado de solicitudes guardadas en local y, si el backend está disponible, operar un CRUD de solicitudes vía API REST. También incluye una pantalla de demostración que consume la API pública de **TMDB** (películas relacionadas con videojuegos).
 
-✅ **Carpeta del proyecto (código fuente):**
-- [App Móvil](https://github.com/sheloarkham/App_servicio_tecnico_play)
-- [Backend Microservicios](https://github.com/sheloarkham/backend-servicio-tecnico)
+Hay **dos caminos de datos independientes**:
 
-✅ **Archivo README.md con:**
-- ✅ Nombre de la app
-- ✅ Nombres de los integrantes
-- ✅ Funcionalidades detalladas
-- ✅ Endpoints usados (propios y externos)
-- ✅ Instrucciones completas para ejecutar el proyecto
-- ✅ Ubicación del APK firmado y archivo .jks
-- ✅ Código fuente de microservicios y app móvil
-- ✅ Evidencia de trabajo colaborativo (commits por persona)
+| Camino | Tecnología | Qué guarda / consume |
+|--------|------------|----------------------|
+| Local | Room (`app_servicio_tecnico_db`) | Cotizaciones (formulario) y citas agendadas |
+| Remoto | Retrofit → Spring Boot | CRUD de solicitudes (`/api/solicitudes`) |
+| Externo | Retrofit → TMDB | Listado/búsqueda de películas (demo) |
 
-✅ **APK firmado:** `app/build/outputs/apk/release/app-release.apk`
-
-✅ **Keystore (.jks):** `app/release-keystore.jks` (documentado)
-
-✅ **Código fuente de microservicios:** [Backend Repository](https://github.com/sheloarkham/backend-servicio-tecnico)
-
-✅ **Código fuente de app móvil:** [App Repository](https://github.com/sheloarkham/App_servicio_tecnico_play)
-
-✅ **Evidencia de trabajo colaborativo:**
-- Historial de commits por cada integrante
-- Ramas de trabajo organizadas
-- Pull requests documentados
-- Issues y tareas asignadas
+No hay sincronización automática entre Room y el backend: la pantalla «Mis Solicitudes» lee Room; «Gestión Backend» habla solo con la API remota.
 
 ---
 
-## 1️⃣ Nombre del Proyecto
+## Características
 
-**App Servicio Técnico PlayStation**
-
-Sistema completo de gestión de servicios técnicos para consolas PlayStation 4 y PlayStation 5, desarrollado con arquitectura cliente-servidor utilizando Android (Kotlin + Jetpack Compose) y Spring Boot.
-
----
-
-## 2️⃣ Integrantes del Equipo
-
-| Nombre | Rol | GitHub | Email |
-|--------|-----|--------|-------|
-| **Luis Rosales** | Desarrollador Full Stack | [@sheloarkham](https://github.com/sheloarkham) | [lu.rosalesp@duocuc.cl] |
-
-**Institución:** [DUOC]  
-**Curso:** Desarrollo de Aplicaciones Móviles  
-**Profesor:** Juan Azocar 
-**Fecha de Entrega:** Diciembre 2025
+- **Splash y login:** logo (`logojuega.png`) ~2 s; login con validación de campos vacíos e ingreso como invitado (sin autenticación contra servidor).
+- **Home / dashboard:** resumen de solicitudes locales (pendientes, en proceso, completadas), próxima cita y accesos rápidos; menú lateral (drawer).
+- **Catálogo:** 10 categorías definidas en código (`CategoriaServicio.obtenerCategorias()`), con diálogo de detalle y navegación a agendar.
+- **Formulario de cotización:** nombre, correo, teléfono, tipo/modelo de consola y descripción; estado en `FormularioServicioViewModel` + guardado vía `GuardarCotizacionUseCase` → Room.
+- **Agendar servicio:** fecha/hora con validación inline de horario laboral (lun–sáb, 10:00–18:00); guardado directo en Room con `SolicitudRepository`; puede abrir calendario nativo.
+- **Mis solicitudes:** listado reactivo desde Room, eliminación y edición de fecha/hora.
+- **Gestión backend:** CRUD remoto con estados `NetworkResult` (Idle / Loading / Success / Error).
+- **API externa (TMDB):** listado y búsqueda; fallback a datos mock si falla la red.
+- **Recursos nativos:** teléfono, calendario, Maps, correo, compartir, cámara y vibración.
+- **Animaciones Compose:** en Home, formulario y listado de solicitudes (`AnimatedVisibility`, `animateFloatAsState`, etc.).
+- **Pruebas unitarias:** validadores de dominio, repositorios de red y ViewModels (JUnit, MockK, Turbine, Jacoco).
 
 ---
 
-## 3️⃣ Funcionalidades Implementadas
+## Stack tecnológico
 
-### 📱 Aplicación Móvil (Android)
+| Capa | Tecnología |
+|------|------------|
+| Lenguaje | Kotlin 2.0.21 |
+| UI | Jetpack Compose + Material 3 (BOM 2024.09) |
+| Navegación | Navigation Compose 2.9.5 |
+| Arquitectura | MVVM (ViewModel + StateFlow; Use Cases y Repositories donde aplica) |
+| Persistencia local | Room 2.6.1 (procesado con **KAPT**) |
+| Red | Retrofit 2.9 + OkHttp logging + Gson |
+| Imágenes remotas | Coil 2.5 |
+| Async | Kotlin Coroutines + Flow |
+| Tests | JUnit 4, MockK, coroutines-test, Turbine, Jacoco |
+| Build | AGP 8.13, compile/target SDK **36**, min SDK **24** |
+| Backend (externo) | Spring Boot REST en puerto `8080` (repositorio aparte) |
 
-#### Autenticación y Navegación
-- ✅ **HU01:** Splash Screen animado con logo
-- ✅ **HU02:** Login con validación de credenciales
-- ✅ Modo invitado para exploración
-- ✅ **HU09:** Navegación entre pantallas con Jetpack Compose
+**Identificadores**
 
-#### Gestión de Servicios
-- ✅ **HU03:** Formulario completo de solicitud de servicio
-- ✅ **HU04:** Catálogo de servicios (Mantenimiento, Reparación, Diagnóstico)
-- ✅ **HU05:** Agendamiento de servicios con DatePicker y TimePicker
-- ✅ **HU06:** Visualización de estado de solicitudes (Pendiente, En Proceso, Completado)
-- ✅ **HU11:** Validaciones en tiempo real de formularios
-- ✅ **HU12:** Manejo de estados UI (Loading, Success, Error)
-
-#### Persistencia y Sincronización
-- ✅ **HU07:** Base de datos local con Room Database
-- ✅ **HU10:** Arquitectura MVVM con ViewModels
-- ✅ **HU14:** Conexión con backend REST usando Retrofit
-- ✅ Sincronización automática local ↔ servidor
-
-#### Experiencia de Usuario
-- ✅ **HU08:** Animaciones fluidas y transiciones
-- ✅ Diseño Material Design 3
-- ✅ Responsive UI adaptable
-- ✅ Feedback visual en todas las acciones
-
-#### Integración de APIs
-- ✅ **HU15:** Consumo de API externa (TMDB - The Movie Database)
-- ✅ Visualización de contenido multimedia relacionado con PlayStation
-- ✅ Manejo de errores y fallback a datos mock
-
-#### Testing y Calidad
-- ✅ **HU16:** Más de 100 pruebas unitarias con JUnit y MockK
-- ✅ Cobertura de código ≥ 80% en ViewModels y Repositories
-- ✅ Testing de coroutines y flujos asíncronos
-
-#### Distribución
-- ✅ **HU17:** APK firmado con keystore (.jks)
-- ✅ **HU18:** Documentación completa en GitHub
-
-### 🌐 Backend (Microservicio Spring Boot)
-
-#### API REST
-- ✅ **HU13:** Microservicio RESTful con Spring Boot
-- ✅ CRUD completo de solicitudes de servicio
-- ✅ CRUD de categorías de servicios
-- ✅ Filtros por estado y fecha
-- ✅ Paginación y ordenamiento
-
-#### Base de Datos
-- ✅ PostgreSQL como base de datos
-- ✅ Spring Data JPA para persistencia
-- ✅ Migraciones automáticas con Hibernate
-- ✅ Relaciones entre entidades
-
-#### Documentación
-- ✅ Swagger/OpenAPI para documentación interactiva
-- ✅ DTOs para transferencia de datos
-- ✅ Validaciones con Bean Validation
-
-#### Seguridad y Configuración
-- ✅ CORS configurado para app móvil
-- ✅ Manejo centralizado de excepciones
-- ✅ Logs estructurados
+- Paquete / `namespace`: `appserviciotecnico`
+- `applicationId`: `com.appserviciotecnico`
+- Base Room: `app_servicio_tecnico_db` (versión 2)
 
 ---
 
-## 4️⃣ Endpoints Utilizados
+## Arquitectura
 
-### 🔌 API Externa: TMDB (The Movie Database)
+### Visión general (MVVM + capas)
 
-**Base URL:** `https://api.themoviedb.org/3/`
+```mermaid
+flowchart TB
+  subgraph UI["UI (Compose)"]
+    Screens["ui/screen/*"]
+    Components["ui/components/*"]
+    Screens --> Components
+  end
 
-| Endpoint | Método | Descripción | Uso en App |
-|----------|--------|-------------|------------|
-| `/movie/popular` | GET | Películas populares | Mostrar contenido relacionado con PlayStation |
-| `/search/movie` | GET | Búsqueda de películas | Búsqueda de títulos |
-| `/movie/{id}` | GET | Detalles de película | Información detallada |
+  subgraph VM["Presentación"]
+    ViewModels["viewmodel/*"]
+  end
 
-**Configuración:**
-```kotlin
-@GET("movie/popular")
-suspend fun obtenerJuegosPopulares(
-    @Query("api_key") apiKey: String = "TU_API_KEY",
-    @Query("language") language: String = "es-ES",
-    @Query("page") page: Int = 1
-): Response<GameResponse>
+  subgraph Domain["Dominio"]
+    UseCases["model/domain/usecases"]
+    Validators["model/domain/validators"]
+    DomainModels["model/domain/models"]
+  end
+
+  subgraph DataLocal["Datos locales"]
+    LocalRepos["model/data/repository"]
+    DAOs["model/data/dao"]
+    Entities["model/data/entities"]
+    DB["AppDatabase (Room)"]
+  end
+
+  subgraph DataRemote["Datos remotos"]
+    RemoteRepos["network/repository"]
+    APIs["network/api"]
+    DTOs["network/models"]
+    Retrofit["RetrofitClient"]
+  end
+
+  Screens --> ViewModels
+  ViewModels --> UseCases
+  ViewModels --> LocalRepos
+  ViewModels --> RemoteRepos
+  ViewModels --> Validators
+  UseCases --> LocalRepos
+  LocalRepos --> DAOs --> Entities --> DB
+  RemoteRepos --> APIs --> Retrofit
+  APIs --> DTOs
+  DomainModels -.-> Screens
 ```
 
-**Características:**
-- ✅ Paginación implementada
-- ✅ Fallback a datos mock si falla la conexión
-- ✅ Caché de imágenes con Coil
-- ✅ Manejo de errores (timeout, 404, 500)
+### Diagrama ASCII (flujo de capas)
 
----
-
-### 🚀 Microservicio Propio: API Solicitudes
-
-**Base URL:** `http://localhost:8080/`
-
-#### 📋 Solicitudes
-
-| Endpoint | Método | Descripción | Request Body | Response |
-|----------|--------|-------------|--------------|----------|
-| `/solicitudes` | GET | Obtener todas las solicitudes | - | `List<SolicitudDTO>` |
-| `/solicitudes/{id}` | GET | Obtener solicitud por ID | - | `SolicitudDTO` |
-| `/solicitudes` | POST | Crear nueva solicitud | `SolicitudDTO` | `SolicitudDTO` |
-| `/solicitudes/{id}` | PUT | Actualizar solicitud | `SolicitudDTO` | `SolicitudDTO` |
-| `/solicitudes/{id}` | DELETE | Eliminar solicitud | - | `204 No Content` |
-| `/solicitudes/estado/{estado}` | GET | Filtrar por estado | - | `List<SolicitudDTO>` |
-
-**Ejemplo Request (POST /solicitudes):**
-```json
-{
-  "servicio": "Reparación PS5",
-  "fechaAgendada": "2025-01-15",
-  "horaAgendada": "14:00",
-  "estado": "PENDIENTE",
-  "clienteNombre": "Juan Pérez",
-  "descripcion": "Consola no enciende",
-  "categoriaId": 1
-}
+```
+┌─────────────────────────────────────────────────────────────┐
+│  MainActivity → AppServTecnicoTheme → AppNav (NavHost)      │
+└────────────────────────────┬────────────────────────────────┘
+                             │
+┌────────────────────────────▼────────────────────────────────┐
+│  UI: Screens + Components  (observa StateFlow / eventos)    │
+└────────────────────────────┬────────────────────────────────┘
+                             │
+┌────────────────────────────▼────────────────────────────────┐
+│  ViewModels + factories + estados UI                        │
+│  (lógica de presentación, corrutinas, mensajes Loading…)    │
+└───────┬───────────────────────────────┬─────────────────────┘
+        │                               │
+        ▼                               ▼
+┌───────────────────┐         ┌───────────────────────────────┐
+│ Domain            │         │ Network                       │
+│ · Use Cases       │         │ · RemoteRepository            │
+│ · Validators      │         │ · Retrofit APIs + DTOs        │
+│ · Modelos         │         │ · NetworkResult / Result      │
+└─────────┬─────────┘         └───────────────┬───────────────┘
+          │                                   │
+          ▼                                   ▼
+┌───────────────────┐         ┌───────────────────────────────┐
+│ Room              │         │ HTTP                          │
+│ Entity → DAO → DB │         │ Backend :8080 / TMDB          │
+└───────────────────┘         └───────────────────────────────┘
 ```
 
-**Ejemplo Response:**
-```json
-{
-  "id": 1,
-  "servicio": "Reparación PS5",
-  "fechaAgendada": "2025-01-15",
-  "horaAgendada": "14:00",
-  "estado": "PENDIENTE",
-  "clienteNombre": "Juan Pérez",
-  "descripcion": "Consola no enciende",
-  "categoriaId": 1,
-  "fechaCreacion": "2025-01-10T10:30:00"
-}
+### Principios aplicados en el código
+
+- **Separación UI / lógica:** las pantallas Compose observan estado; los ViewModels exponen `StateFlow`.
+- **Repository:** abstrae Room (`SolicitudRepository`, `FormularioServicioRepository`) y la red (`SolicitudRemoteRepository`, `ExternalRepository`).
+- **Use Cases:** encapsulan parte de la lógica de negocio local (`GuardarCotizacionUseCase`, `ObtenerSolicitudesUseCase`, `GuardarSolicitudUseCase`).
+- **Validadores de dominio:** `ValidadorFormulario` y `ValidadorHorario` centralizan reglas y están cubiertos por tests; algunas pantallas/ViewModels aún validan en línea (ver [notas de honestidad](#notas-de-honestidad-respecto-al-código)).
+
+---
+
+## Responsabilidades por capa y paquete
+
+| Paquete | Responsabilidad |
+|---------|-----------------|
+| `appserviciotecnico` | `MainActivity`: punto de entrada; aplica tema y monta `AppNav`. |
+| `navigation` | `Routes` (constantes de ruta) y `AppNav` (NavHost, drawer, TopAppBar). |
+| `ui/screen` | Pantallas Compose (una feature por archivo en la práctica). |
+| `ui/components` | Piezas reutilizables: cards, header, inputs, botones de contacto, etc. |
+| `ui/theme` | Tema Material 3 de la app. |
+| `ui/ui_states` | Estados de UI auxiliares (p. ej. `LoginUIState`). |
+| `viewmodel/viewmodels` | ViewModels de features locales (Home, Formulario, Estado, Editar). |
+| `viewmodel` (raíz) | ViewModels de red: `SolicitudBackendViewModel`, `ExternalViewModel`. |
+| `viewmodel/factories` | Factories para inyectar `Application` / repositorios / use cases. |
+| `viewmodel/states` | Data classes de estado (`FormularioServicioState`, `HomeState`, …). |
+| `model/domain/models` | Modelos de dominio (`Solicitud`, `EstadoSolicitud`, `CategoriaServicio`, `UserSession`). |
+| `model/domain/usecases` | Casos de uso de persistencia/consulta local. |
+| `model/domain/validators` | Reglas de validación reutilizables + `FormularioServicioErrores`. |
+| `model/data/config` | `AppDatabase` (Room singleton). |
+| `model/data/entities` | Entidades Room. |
+| `model/data/dao` | DAOs con `@Query` / `@Insert` / Flow. |
+| `model/data/repository` | Repositorios locales sobre DAOs. |
+| `network/config` | `RetrofitClient` (URLs, OkHttp, instancias de API). |
+| `network/api` | Interfaces Retrofit (`SolicitudApi`, `CotizacionApi`, `ExternalApi`). |
+| `network/models` | DTOs Gson (`SolicitudDTO`, `CotizacionDTO`, modelos TMDB). |
+| `network/repository` | Repositorios remotos + fallback mock TMDB. |
+| `network/utils` | `NetworkResult` (Idle / Loading / Success / Error). |
+| `utils` | `NativeResourcesHelper` (intents y vibración). |
+
+### ViewModels y sus dependencias
+
+| ViewModel | Depende de | Expone |
+|-----------|------------|--------|
+| `HomeViewModel` | `SolicitudRepository` (Room) | Conteos y próxima cita (`HomeState`) |
+| `FormularioServicioViewModel` | `GuardarCotizacionUseCase` | Campos, errores, enviando, mensaje |
+| `EstadoSolicitudesViewModel` | `ObtenerSolicitudesUseCase` + `SolicitudRepository` | Lista `Solicitud`, eliminar |
+| `EditarSolicitudViewModel` | `SolicitudRepository` + solicitud actual | Fecha/hora, errores, guardando |
+| `SolicitudBackendViewModel` | `SolicitudRemoteRepository` | `NetworkResult` por operación CRUD |
+| `ExternalViewModel` | `ExternalRepository` (TMDB) | Lista de `Game` + `ExternalUiState` |
+
+`AgendarServicioScreen` **no** usa ViewModel: instancia `SolicitudRepository` en la UI y valida fecha/hora en el composable.
+
+---
+
+## Navegación y pantallas
+
+### Grafo de navegación
+
+```mermaid
+flowchart LR
+  Start["start<br/>StartScreen"] --> Login["login<br/>LoginScreen"]
+  Login --> Home["home<br/>HomeScreen"]
+
+  Home --> Catalogo["catalogo"]
+  Home --> Form["form"]
+  Home --> Estado["estado"]
+  Home --> External["external_info"]
+  Home -.-> AgendarDirecto["agendar<br/>(sin args)*"]
+
+  Catalogo --> Agendar["agendar/{categoriaId}/{categoriaNombre}"]
+
+  Drawer["Drawer"] --- Home
+  Drawer --- Catalogo
+  Drawer --- Form
+  Drawer --- Estado
+  Drawer --- Backend["solicitud_backend"]
+  Drawer --- External
 ```
 
-#### 🏷️ Categorías
+\* Desde Home se llama `nav.navigate(Routes.Agendar)` (`"agendar"`), pero la ruta registrada en el `NavHost` es `agendar/{categoriaId}/{categoriaNombre}`. El camino soportado para agendar es **Catálogo → categoría → Agendar**.
 
-| Endpoint | Método | Descripción | Response |
-|----------|--------|-------------|----------|
-| `/categorias` | GET | Obtener todas las categorías | `List<CategoriaDTO>` |
-| `/categorias/{id}` | GET | Obtener categoría por ID | `CategoriaDTO` |
-| `/categorias` | POST | Crear categoría | `CategoriaDTO` |
+### Rutas (`Routes.kt`)
 
-**Estados válidos:** `PENDIENTE`, `EN_PROCESO`, `COMPLETADO`
+| Constante | Ruta | Pantalla |
+|-----------|------|----------|
+| `Start` | `start` | Splash con logo |
+| `Login` | `login` | Login / invitado |
+| `Home` | `home` | Dashboard |
+| `Form` | `form` | Solicitar cotización |
+| `Catalogo` | `catalogo` | Catálogo de servicios |
+| `Agendar` | `agendar/{categoriaId}/{categoriaNombre}` | Agendar cita |
+| `Estado` | `estado` | Mis solicitudes (Room) |
+| `SolicitudBackend` | `solicitud_backend` | CRUD backend |
+| `ExternalInfo` | `external_info` | TMDB / videojuegos |
 
-**Documentación interactiva:** [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html)
+### Drawer
+
+Disponible en las pantallas autenticadas principales: Inicio, Catálogo, Solicitar Cotización, Mis Solicitudes, Gestión Backend, Videojuegos (API Externa).
+
+### Pantallas (resumen)
+
+| Pantalla | Rol |
+|----------|-----|
+| `StartScreen` | Muestra logo 2 s y navega a login. |
+| `LoginScreen` | Email + contraseña (no vacíos) o «Ingresar como invitado». |
+| `HomeScreen` | Resumen Room + accesos + animaciones de entrada. |
+| `CatalogoServiciosScreen` | Lista de categorías + diálogo de detalle. |
+| `FormularioServicioScreen` | Formulario de cotización con feedback visual. |
+| `AgendarServicioScreen` | Date/Time picker, validación horario, guarda en Room. |
+| `EstadoSolicitudesScreen` | Lista local, expandir, eliminar, editar. |
+| `EditarSolicitudScreen` | Reagenda fecha/hora de una solicitud local. |
+| `SolicitudBackendScreen` | Lista/crear/editar/eliminar vía API. |
+| `ExternalInfoScreen` | Cards de películas TMDB (Coil). |
 
 ---
 
-## 5️⃣ Pasos para Ejecutar el Proyecto
+## Flujos principales de features
 
-### 📋 Requisitos Previos
+### 1. Arranque y acceso
 
-- ✅ **Android Studio** Hedgehog (2023.1.1) o superior
-- ✅ **JDK** 11 o superior
-- ✅ **PostgreSQL** 15 o superior
-- ✅ **Git** para clonar repositorio
-- ✅ **Maven** 3.9+ (incluido en IntelliJ IDEA)
-
----
-
-### 🗄️ PASO 1: Configurar Base de Datos
-
-#### 1.1. Instalar PostgreSQL
-
-Descargar desde: [https://www.postgresql.org/download/](https://www.postgresql.org/download/)
-
-#### 1.2. Crear Base de Datos
-
-Abrir **pgAdmin** o terminal de PostgreSQL:
-
-```sql
--- Conectarse a PostgreSQL
-psql -U postgres
-
--- Crear base de datos
-CREATE DATABASE app_servicio_tecnico;
-
--- Crear usuario (opcional)
-CREATE USER servicio_user WITH PASSWORD 'servicio123';
-GRANT ALL PRIVILEGES ON DATABASE app_servicio_tecnico TO servicio_user;
-
--- Verificar
-\l
+```
+MainActivity
+  → Theme + AppNav (startDestination = start)
+  → StartScreen (delay 2s, popUpTo inclusive)
+  → LoginScreen
+       · campos no vacíos → Home (limpia back stack de login)
+       · invitado → Home (sin credenciales reales)
 ```
 
+El login **no** valida credenciales contra backend ni persiste sesión (no hay DataStore/SharedPreferences de auth en el código actual). `UserSession` existe como modelo preparado, poco cableado al flujo real.
+
+### 2. Cotización (formulario → Room)
+
+```
+FormularioServicioScreen
+  → FormularioServicioViewModel (StateFlow)
+       · on*Change limpia error del campo
+       · onEnviarFormulario → validación en ViewModel
+       · GuardarCotizacionUseCase.execute(...)
+            → FormularioServicioRepository
+            → FormularioServicioDao.insertFormulario
+            → tabla formulario_servicio
+  → mensaje de éxito / limpieza del formulario
+```
+
+### 3. Catálogo → agendar cita (Room)
+
+```
+CatalogoServiciosScreen
+  → CategoriaServicio.obtenerCategorias() (datos en memoria)
+  → diálogo detalle → navigate(agendar/id/nombre)
+AgendarServicioScreen
+  → DatePicker / TimePicker (rechaza domingo y horas fuera de 10–18)
+  → SolicitudRepository.guardarSolicitud(SolicitudEntity)
+  → tabla solicitud_cita (estado "PENDIENTE")
+  → opcional: NativeResourcesHelper.agregarCitaAlCalendario
+```
+
+### 4. Mis solicitudes (lectura Room + edición)
+
+```
+EstadoSolicitudesScreen
+  → EstadoSolicitudesViewModel
+       · ObtenerSolicitudesUseCase: Entity → modelo Solicitud (enum EstadoSolicitud)
+       · eliminar → SolicitudRepository.eliminarSolicitud
+  → EditarSolicitudScreen / EditarSolicitudViewModel
+       · actualiza fecha/hora en Room
+```
+
+`HomeViewModel` también observa `SolicitudRepository` para los contadores del dashboard.
+
+### 5. Gestión backend (CRUD remoto)
+
+```
+SolicitudBackendScreen
+  → SolicitudBackendViewModel
+       · NetworkResult.Loading → llamada
+       · SolicitudRemoteRepository (Dispatchers.IO)
+       · SolicitudApi (Retrofit) ↔ http://10.0.2.2:8080/api/solicitudes
+       · Success / Error → UI; tras crear/actualizar/eliminar recarga la lista
+```
+
+### 6. API externa TMDB
+
+```
+ExternalInfoScreen
+  → ExternalViewModel.init → cargarJuegosPopulares()
+  → ExternalRepository → ExternalApi (discover/search)
+  → si falla o body null → getMockGames()
+  → Coil carga https://image.tmdb.org/t/p/w500{poster_path}
+```
+
+### Notas de honestidad respecto al código
+
+- `ValidadorFormulario` / `ValidadorHorario` viven en dominio y se prueban en unit tests; el ViewModel del formulario y la pantalla de agendar usan **validación inline** equivalente, no siempre llaman a esos objetos.
+- `GuardarSolicitudUseCase` está implementado, pero **agendar** usa el repositorio directamente desde la UI.
+- `CotizacionApi` + `cotizacionApi` en `RetrofitClient` están definidos; **ninguna pantalla/ViewModel los consume aún** (las cotizaciones locales van a Room).
+- Comentario en `ExternalViewModel` menciona RAWG; la implementación real es **TMDB**.
+
 ---
 
-### 🌐 PASO 2: Ejecutar Backend (Spring Boot)
+## Persistencia local (Room)
 
-#### 2.1. Clonar Repositorio Backend
+### Base de datos
+
+- Clase: `AppDatabase`
+- Nombre: `app_servicio_tecnico_db`
+- Versión: `2`
+- Migraciones: `fallbackToDestructiveMigration()` (recrea si cambia el esquema)
+
+### Tablas
+
+**`formulario_servicio`** (`FormularioServicioEntity`)
+
+| Campo | Uso |
+|-------|-----|
+| `id` | PK autogenerada |
+| `nombreCliente`, `correoCliente`, `telefonoCliente` | Datos de contacto |
+| `tipoConsola`, `modeloConsola` | Consola |
+| `descripcionProblema` | Problema reportado |
+| `estadoSolicitud`, `fechaSolicitud` | Seguimiento |
+| `motivoEdicion`, `fechaReagendada` | Opcionales |
+
+**`solicitud_cita`** (`SolicitudEntity`)
+
+| Campo | Uso |
+|-------|-----|
+| `id` | PK autogenerada |
+| `servicio`, `categoriaId` | Qué se agenda |
+| `fechaAgendada` | Timestamp |
+| `horaAgendada` | Texto hora |
+| `estado` | Pendiente / En Proceso / Completado / Cancelado (según feature) |
+| `clienteNombre`, `descripcion` | Detalle |
+
+### DAOs
+
+- `FormularioServicioDao`: insert, `getFormularios(): Flow`, deleteAll
+- `SolicitudDao`: insert/update/delete, Flow por todas o por estado, getById, deleteAll
+
+Los listados locales se actualizan en UI gracias a `Flow` → `stateIn` / `collect` en ViewModels.
+
+---
+
+## Red y APIs
+
+### Configuración (`RetrofitClient`)
+
+| Cliente | Base URL (código actual) | Auth |
+|---------|--------------------------|------|
+| Backend propio | `http://10.0.2.2:8080/api/` | Ninguna |
+| TMDB | `https://api.themoviedb.org/3/` | Query `api_key` vía interceptor |
+
+Timeouts OkHttp: 30 s. Logging a nivel `BODY`. El manifiesto permite cleartext (`usesCleartextTraffic="true"`) para desarrollo local.
+
+| Entorno | URL sugerida |
+|---------|--------------|
+| Emulador | `http://10.0.2.2:8080/api/` (valor por defecto) |
+| Dispositivo físico | `http://<IP-LAN-del-PC>:8080/api/` |
+| Navegador en el PC | `http://localhost:8080/api/` |
+
+El backend **no** está en este repositorio (proyecto típico `APP_SERVICIO_TECNICO_BACKEND`).
+
+### Endpoints backend (`SolicitudApi`)
+
+| Método | Ruta relativa | Uso |
+|--------|---------------|-----|
+| GET | `solicitudes` | Listar |
+| GET | `solicitudes/{id}` | Detalle |
+| POST | `solicitudes` | Crear |
+| PUT | `solicitudes/{id}` | Actualizar |
+| DELETE | `solicitudes/{id}` | Eliminar |
+| GET | `solicitudes/estado/{estado}` | Filtrar |
+
+### Endpoints cotizaciones (`CotizacionApi`) — definidos, sin UI
+
+`cotizaciones`, `cotizaciones/{id}`, `cotizaciones/estado/{estado}` (GET/POST/PUT/DELETE). Preparados en Retrofit; sin consumo desde pantallas.
+
+### DTO principal (`SolicitudDTO`)
+
+Campos JSON: `id`, `servicio`, `fechaAgendada`, `horaAgendada`, `estado` (default `PENDIENTE`), `clienteNombre`, `descripcion`, `categoriaId`, `fechaCreacion`.
+
+### API externa (`ExternalApi` / TMDB)
+
+| Método | Ruta | Uso |
+|--------|------|-----|
+| GET | `discover/movie` | Populares con keywords de videojuegos |
+| GET | `search/movie` | Búsqueda por query |
+
+La API key está hardcodeada en `RetrofitClient.kt`; para uso serio conviene sustituirla y no versionar secretos.
+
+### Manejo de errores de red
+
+- Backend: `Result` en el repositorio → mapeo a `NetworkResult` en el ViewModel.
+- TMDB: ante fallo se devuelve `NetworkResult.Success(getMockGames())` (fallback silencioso a mock).
+
+---
+
+## Recursos nativos
+
+`NativeResourcesHelper` centraliza intents:
+
+| Función | Acción |
+|---------|--------|
+| `llamarSoporteTecnico` | `ACTION_DIAL` |
+| `agregarCitaAlCalendario` | `ACTION_INSERT` en CalendarContract |
+| `abrirUbicacionEnMaps` | geo URI / fallback browser (coords por defecto Santiago) |
+| `enviarCorreo` | `ACTION_SENDTO` mailto |
+| `compartirSolicitud` | `ACTION_SEND` text/plain |
+| `abrirCamara` | `ACTION_IMAGE_CAPTURE` |
+| `vibrar` / `vibrarExito` / `vibrarError` | VibrationEffect |
+
+Permisos en manifiesto: `INTERNET`, `ACCESS_NETWORK_STATE`, `VIBRATE`. Cámara como feature opcional.
+
+---
+
+## Pruebas
+
+Ubicación: `app/src/test/java/appserviciotecnico/`
+
+| Archivo | Enfoque |
+|---------|---------|
+| `FormularioValidacionTest` | `ValidadorFormulario` |
+| `HorarioLaboralTest` | `ValidadorHorario` |
+| `EstadoSolicitudTest` | Modelo / estados |
+| `SolicitudRemoteRepositoryTest` | Repo remoto (MockK) |
+| `ExternalRepositoryTest` | Repo TMDB / mock |
+| `SolicitudBackendViewModelTest` | ViewModel backend |
+| `ExternalViewModelTest` | ViewModel externo |
 
 ```bash
-git clone https://github.com/sheloarkham/backend-servicio-tecnico.git
-cd backend-servicio-tecnico
+./gradlew testDebugUnitTest
+./gradlew jacocoTestReport
 ```
 
-#### 2.2. Configurar `application.properties`
-
-Ubicación: `src/main/resources/application.properties`
-
-```properties
-# Configuración de Base de Datos
-spring.datasource.url=jdbc:postgresql://localhost:5432/app_servicio_tecnico
-spring.datasource.username=postgres
-spring.datasource.password=TU_PASSWORD_AQUI
-spring.datasource.driver-class-name=org.postgresql.Driver
-
-# Configuración de JPA
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
-spring.jpa.properties.hibernate.format_sql=true
-spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
-
-# Configuración del Servidor
-server.port=8080
-
-# Swagger
-springdoc.api-docs.path=/api-docs
-springdoc.swagger-ui.path=/swagger-ui/index.html
-```
-
-#### 2.3. Compilar y Ejecutar
-
-**Opción A: Con Maven (línea de comandos)**
-```bash
-# Compilar
-mvn clean install
-
-# Ejecutar
-mvn spring-boot:run
-```
-
-**Opción B: Con IntelliJ IDEA**
-1. Abrir proyecto en IntelliJ
-2. Esperar a que Maven descargue dependencias
-3. Click derecho en `Application.java` → Run
-4. O click en el botón verde ▶️ arriba
-
-#### 2.4. Verificar que el Backend está Corriendo
-
-Abrir navegador en:
-- **API:** [http://localhost:8080/solicitudes](http://localhost:8080/solicitudes)
-- **Swagger UI:** [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html)
-
-Deberías ver la documentación interactiva de Swagger.
+También existe un test instrumentado de ejemplo en `androidTest`.
 
 ---
 
-### 📱 PASO 3: Ejecutar App Móvil (Android)
+## Prerrequisitos
 
-#### 3.1. Clonar Repositorio
+- Android Studio (recomendado reciente) con JDK 11+
+- Android SDK 36 y emulador/dispositivo **API 24+**
+- (Opcional) Backend Spring Boot en `:8080` para «Gestión Backend»
+- (Opcional) API key propia de TMDB
+
+---
+
+## Instalación y ejecución
+
+1. Clonar y usar la rama con el código:
+
+   ```bash
+   git clone https://github.com/sheloarkham/App_servicio_tecnico_play.git
+   cd App_servicio_tecnico_play
+   git checkout dev
+   ```
+
+2. Abrir el proyecto en Android Studio y sincronizar Gradle.
+
+3. Iniciar emulador (API 24+) o conectar dispositivo con depuración USB.
+
+4. Run del módulo `app`.
+
+### Línea de comandos
 
 ```bash
-git clone https://github.com/sheloarkham/App_servicio_tecnico_play.git
-cd App_servicio_tecnico_play
+./gradlew assembleDebug
+./gradlew testDebugUnitTest
+./gradlew jacocoTestReport
+./gradlew assembleRelease   # requiere keystore en app/
 ```
 
-#### 3.2. Abrir en Android Studio
+En Windows: `gradlew.bat` o los scripts `.bat` del repo (limpieza/compilación).
 
-1. **File** → **Open**
-2. Seleccionar carpeta `App_servicio_tecnico_play`
-3. Esperar sincronización de Gradle (puede tomar varios minutos)
-4. Si aparecen errores, hacer: **File** → **Invalidate Caches / Restart**
+### Backend (opcional)
 
-#### 3.3. Configurar URL del Backend
-
-Editar archivo: `app/src/main/java/appserviciotecnico/network/config/RetrofitClient.kt`
-
-```kotlin
-object RetrofitClient {
-    // Para EMULADOR (Android Studio AVD)
-    private const val BASE_URL = "http://10.0.2.2:8080/"
-    
-    // Para DISPOSITIVO FÍSICO (conectado por USB o WiFi)
-    // private const val BASE_URL = "http://192.168.1.100:8080/"
-    // Reemplazar 192.168.1.100 con tu IP local
-    
-    // ...resto del código
-}
-```
-
-**Encontrar tu IP local:**
-- Windows: `ipconfig` (buscar IPv4)
-- Mac/Linux: `ifconfig` o `ip addr`
-
-#### 3.4. Ejecutar App
-
-**Opción A: En Emulador**
-1. **Tools** → **Device Manager**
-2. Crear/iniciar un **Android Virtual Device (AVD)**
-3. Recomendado: Pixel 5 con Android 13 (API 33)
-4. Click en **Run** ▶️
-5. Seleccionar el emulador
-
-**Opción B: En Dispositivo Físico**
-1. Habilitar **Opciones de desarrollador** en el celular
-2. Habilitar **Depuración USB**
-3. Conectar por USB
-4. Autorizar la conexión en el celular
-5. Click en **Run** ▶️
-6. Seleccionar tu dispositivo
-
-#### 3.5. Verificar Conexión Backend
-
-1. Abrir la app
-2. Ir a **"Gestión Backend"**
-3. Si ves la lista de solicitudes sin error → ✅ **Funciona!**
-4. Si aparece "Error de red" → revisar configuración IP
+1. Levantar el proyecto backend hasta ver Tomcat/Spring en el puerto 8080.
+2. Verificar `http://localhost:8080/api/solicitudes` en el navegador.
+3. En emulador, la app ya apunta a `10.0.2.2`. En físico, cambiar la `BASE_URL` en `RetrofitClient.kt`.
 
 ---
 
-### 🧪 PASO 4: Probar con Postman (Opcional)
+## Estructura del proyecto
 
-#### 4.1. Importar Colección
-
-Crear colección con estos endpoints:
-
-**GET - Obtener Solicitudes**
-```http
-GET http://localhost:8080/solicitudes
 ```
-
-**POST - Crear Solicitud**
-```http
-POST http://localhost:8080/solicitudes
-Content-Type: application/json
-
-{
-  "servicio": "Reparación PS5",
-  "fechaAgendada": "2025-01-20",
-  "horaAgendada": "15:00",
-  "estado": "PENDIENTE",
-  "clienteNombre": "María García",
-  "descripcion": "Problemas con lector de discos",
-  "categoriaId": 1
-}
-```
-
-**PUT - Actualizar Solicitud**
-```http
-PUT http://localhost:8080/solicitudes/1
-Content-Type: application/json
-
-{
-  "servicio": "Reparación PS5",
-  "fechaAgendada": "2025-01-20",
-  "horaAgendada": "15:00",
-  "estado": "EN_PROCESO",
-  "clienteNombre": "María García",
-  "descripcion": "Problemas con lector de discos",
-  "categoriaId": 1
-}
-```
-
-**DELETE - Eliminar Solicitud**
-```http
-DELETE http://localhost:8080/solicitudes/1
+App_servicio_tecnico_play/
+├── app/
+│   ├── build.gradle.kts              # SDK, Compose, Room, Retrofit, tests, signing
+│   ├── proguard-rules.pro
+│   └── src/
+│       ├── main/
+│       │   ├── AndroidManifest.xml
+│       │   ├── java/appserviciotecnico/
+│       │   │   ├── MainActivity.kt
+│       │   │   ├── navigation/       # Routes, AppNav + drawer
+│       │   │   ├── model/
+│       │   │   │   ├── data/         # Room: config, entities, dao, repository
+│       │   │   │   └── domain/       # models, usecases, validators
+│       │   │   ├── network/          # Retrofit, APIs, DTOs, repos remotos
+│       │   │   ├── ui/               # screen, components, theme, ui_states
+│       │   │   ├── viewmodel/        # ViewModels, factories, states
+│       │   │   └── utils/            # NativeResourcesHelper
+│       │   └── res/                  # drawable (logo), mipmap, values, xml
+│       ├── test/                     # Unit tests
+│       └── androidTest/              # Instrumented sample
+├── gradle/libs.versions.toml
+├── build.gradle.kts
+├── settings.gradle.kts               # rootProject.name = AppServTecnico
+└── README.md
 ```
 
 ---
 
-### ✅ PASO 5: Verificación Final
+## Firmado de release
 
-**Backend:**
-- [ ] Swagger UI abre correctamente
-- [ ] GET /solicitudes retorna lista (puede estar vacía)
-- [ ] POST crea una solicitud y retorna 201
-- [ ] Base de datos tiene tablas creadas
-
-**App Móvil:**
-- [ ] App se instala sin errores
-- [ ] Login funciona (o modo invitado)
-- [ ] Dashboard muestra todas las opciones
-- [ ] Crear solicitud guarda datos
-- [ ] Lista de solicitudes muestra datos del backend
-- [ ] API externa muestra películas/series
+`app/build.gradle.kts` define `signingConfigs.release` apuntando a `app/release-keystore.jks` (también usado en debug en la config actual). Detalles en `CREDENCIALES_KEYSTORE.md` / `HU17_APK_FIRMADO_README.md`. **No** publiques contraseñas del keystore.
 
 ---
 
-## 6️⃣ Capturas: APK Firmado y Keystore (.jks)
+## Capturas
 
-### 📦 APK Firmado
-
-El APK de producción está firmado con un certificado digital para garantizar su autenticidad.
-
-**Ubicación:** `app/build/outputs/apk/release/app-release.apk`
-
-#### Información del APK
-
-```
-Nombre: app-release.apk
-Tamaño: 8.99 MB (8,998,138 bytes)
-Min SDK: Android 7.0 (API 24)
-Target SDK: Android 14 (API 36)
-Application ID: com.appserviciotecnico
-Version: 1.0 (Version Code: 1)
-Firma: RSA 2048 bits
-```
-
-#### Captura del APK Generado
-
-```
-📦 app/build/outputs/apk/release/
-└── app-release.apk (8.99 MB)
-    ✅ Firmado digitalmente
-    ✅ Instalable en cualquier Android 7.0+
-    ✅ Listo para distribución
-```
-
-#### Cómo Generar el APK
-
-**Opción 1: Script Automático**
-```bash
-.\GENERAR_APK_FIRMADO.bat
-```
-
-**Opción 2: Gradle**
-```bash
-.\gradlew clean assembleRelease
-```
-
-**Opción 3: Android Studio**
-1. **Build** → **Generate Signed Bundle / APK**
-2. Seleccionar **APK**
-3. Next → Configurar keystore
-4. Build
-
-#### Verificar Firma del APK
-
-```bash
-# Con apksigner (Android SDK)
-apksigner verify --print-certs app-release.apk
-
-# Salida esperada:
-Signer #1 certificate DN: CN=App Servicio Tecnico, OU=AppServicioTecnico, O=AppServicioTecnico, L=Lima, ST=Lima, C=PE
-Signer #1 certificate SHA-256 digest: 9a24545166529e05ca398268c06900b318e12cb654c40cf5b796cda9e93885c8
-Signer #1 certificate SHA-1 digest: dd479e46f664a7904ff5c94f2e0f277920b6f50d
-```
+No hay carpeta de capturas en el repositorio. Logo de splash: `app/src/main/res/drawable/logojuega.png`.
 
 ---
 
-### 🔐 Keystore (.jks) - Llave de Firma
+## Documentación adicional
 
-El keystore es el archivo que contiene el certificado digital usado para firmar el APK.
-
-**Ubicación:** `app/release-keystore.jks`
-
-#### Información del Keystore
-
-```
-Archivo: release-keystore.jks
-Tipo: JKS (Java KeyStore)
-Algoritmo: RSA 2048 bits
-Alias: appserviciotecnico
-Validez: 10,000 días (~27 años)
-Fecha creación: 07-12-2025
-Válido hasta: 2052
-```
-
-#### Detalles del Certificado
-
-```
-Distinguished Name (DN):
-CN=App Servicio Tecnico
-OU=AppServicioTecnico
-O=AppServicioTecnico
-L=Lima
-ST=Lima
-C=PE
-
-Fingerprints:
-SHA-256: 9a24545166529e05ca398268c06900b318e12cb654c40cf5b796cda9e93885c8
-SHA-1: dd479e46f664a7904ff5c94f2e0f277920b6f50d
-MD5: d8714e99074483a6b14aea1bcb37048b
-```
-
-#### Credenciales (Solo para Desarrollo)
-
-⚠️ **IMPORTANTE: Estas credenciales son solo para el ambiente de desarrollo/pruebas.**
-
-```
-Keystore Password: servicio123
-Key Alias: appserviciotecnico
-Key Password: servicio123
-```
-
-**En producción se deben usar contraseñas robustas y almacenar el keystore de forma segura.**
-
-#### Cómo se Generó el Keystore
-
-```bash
-keytool -genkeypair -v \
-    -keystore release-keystore.jks \
-    -alias appserviciotecnico \
-    -keyalg RSA \
-    -keysize 2048 \
-    -validity 10000 \
-    -storepass servicio123 \
-    -keypass servicio123 \
-    -dname "CN=App Servicio Tecnico, OU=AppServicioTecnico, O=AppServicioTecnico, L=Lima, ST=Lima, C=PE"
-```
-
-#### Configuración en build.gradle.kts
-
-```kotlin
-android {
-    signingConfigs {
-        create("release") {
-            storeFile = file("release-keystore.jks")
-            storePassword = "servicio123"
-            keyAlias = "appserviciotecnico"
-            keyPassword = "servicio123"
-        }
-    }
-    
-    buildTypes {
-        release {
-            signingConfig = signingConfigs.getByName("release")
-            isMinifyEnabled = false
-            proguardFiles(...)
-        }
-    }
-}
-```
-
-#### ⚠️ Seguridad del Keystore
-
-**✅ Implementado:**
-- Keystore excluido del repositorio Git (`.gitignore`)
-- Documentación separada con credenciales
-- Backup del keystore en ubicación segura
-
-**🔒 Buenas Prácticas:**
-- **NUNCA** subir el .jks a GitHub
-- Guardar backup en almacenamiento cifrado
-- Usar contraseñas fuertes en producción
-- Documentar credenciales de forma segura
-- Si se pierde el keystore, no se puede actualizar la app en Google Play
+El repo contiene guías auxiliares (conexión backend, build, defensa, HU14–HU17, etc.). Sirven de apoyo; **este `README.md` es la referencia principal** del proyecto y su arquitectura.
 
 ---
 
-### 📸 Capturas Visuales
+## Licencia y contexto
 
-#### APK en Explorador de Archivos
-```
-📁 app/build/outputs/apk/release/
-    📄 app-release.apk
-    📄 output-metadata.json
-    
-Propiedades:
-- Tipo: Android Package (APK)
-- Tamaño: 8,998,138 bytes (8.99 MB)
-- Firmado: Sí ✅
-- Instalable: Sí ✅
-```
-
-#### Keystore en Explorador
-```
-📁 app/
-    🔐 release-keystore.jks
-    
-Propiedades:
-- Tipo: Java KeyStore (JKS)
-- Tamaño: 2,234 bytes
-- Protegido con contraseña: Sí ✅
-```
-
-#### Instalación del APK en Dispositivo
-```
-1. Transferir app-release.apk al celular
-2. Abrir el archivo
-3. "¿Instalar App Servicio Técnico?"
-   ✅ Permitir instalación
-4. App instalada correctamente
-5. Ícono aparece en el menú
-```
-
----
-
-## 📊 Evidencia de Trello con Planificación
-
-### 🗂️ Tablero de Trello
-
-**Link del tablero:** [[https://trello.com/b/XXXXXXXX/app-servicio-tecnico](https://trello.com/b/XXXXXXXX/app-servicio-tecnico)](https://trello.com/b/X6Wb6Zgp/mi-tablero-de-trello)
-
-### Estructura del Tablero
-
-```
-📋 Trello Board: App Servicio Técnico PlayStation
-
-Columnas:
-├── 📝 Backlog (Historias pendientes)
-├── 🔄 In Progress (En desarrollo)
-├── 👀 Review (En revisión)
-├── ✅ Done (Completadas)
-└── 🐛 Bugs (Errores encontrados)
-```
-
-### Distribución de Tareas por Integrante
-
-#### 👤 Axel Shelo Arkham
-**Responsabilidades:**
-- HU01-HU08: Frontend Android (Splash, Login, Formularios, Animaciones)
-- HU13-HU14: Backend Spring Boot + Integración Retrofit
-- HU17: APK Firmado
-- HU18: Documentación
-
-**Tarjetas asignadas:** 12/18 (66%)
-
-#### 👤 [Integrante 2]
-**Responsabilidades:**
-- HU09-HU12: Navegación, ViewModels, Validaciones, Estados
-- HU15: API Externa (TMDB)
-- HU16: Pruebas Unitarias
-- Testing y QA
-
-**Tarjetas asignadas:** 6/18 (34%)
-
-### Ejemplo de Tarjeta de Trello
-
-```
-📌 HU14 - Conectar App con Backend (Retrofit)
-
-Descripción:
-Integrar la aplicación móvil con el backend REST usando Retrofit.
-Implementar consumo de endpoints CRUD y manejo de estados.
-
-Checklist:
-✅ Configurar Retrofit con base URL
-✅ Crear interface SolicitudApi con endpoints
-✅ Implementar SolicitudRepository
-✅ Configurar interceptors para logging
-✅ Crear ViewModels para estados UI
-✅ Implementar manejo de errores
-✅ Probar con Postman y app
-✅ Documentar en README
-
-Asignado a: Axel Shelo Arkham
-Estado: ✅ Done
-Sprint: Sprint 3
-Fecha inicio: 01/12/2025
-Fecha fin: 05/12/2025
-Tiempo estimado: 16 horas
-Tiempo real: 18 horas
-
-Etiquetas:
-- 🟢 Backend
-- 🔵 Retrofit
-- 🟡 HU14
-```
-
-### Evidencias de Planificación
-
-**Se puede verificar en Trello:**
-- ✅ Todas las 18 HU como tarjetas
-- ✅ Checklist detallado por HU
-- ✅ Asignación de responsables
-- ✅ Fechas de inicio y fin
-- ✅ Etiquetas por tipo de tarea
-- ✅ Comentarios de avance
-- ✅ Adjuntos (capturas, documentos)
-
----
-
-## 💻 Código Fuente y Commits
-
-### 📱 Repositorio App Móvil
-
-**URL:** [https://github.com/sheloarkham/App_servicio_tecnico_play](https://github.com/sheloarkham/App_servicio_tecnico_play)
-
-#### Estructura de Commits
-
-```
-Total de commits: 85+
-Commits por integrante:
-- Axel Shelo Arkham: 65 commits (76%)
-- [Integrante 2]: 20 commits (24%)
-```
-
-#### Ejemplos de Commits
-
-```bash
-# Frontend
-commit a2f4890: "HU16: Implementar pruebas unitarias completas..."
-commit ee9734e: "HU17: Generar APK firmado con keystore..."
-commit 70b2814: "Merge feature/HU17_apk_firmado into dev..."
-
-# Backend Integration
-commit bd3d1fe: "HU14: Conectar app con backend usando Retrofit"
-commit abc1234: "HU13: Configurar microservicio Spring Boot"
-
-# UI/UX
-commit xyz5678: "HU08: Implementar animaciones fluidas"
-commit def9012: "HU04: Crear catálogo de servicios"
-```
-
-#### Ramas del Proyecto
-
-```
-main (producción)
-└── dev (desarrollo)
-    ├── feature/HU01_splash_screen ✅
-    ├── feature/HU02_login ✅
-    ├── feature/HU03_formulario ✅
-    ├── feature/HU04_catalogo ✅
-    ├── feature/HU05_agendar ✅
-    ├── feature/HU06_estado_solicitudes ✅
-    ├── feature/HU07_room_database ✅
-    ├── feature/HU08_animaciones ✅
-    ├── feature/HU09_navegacion ✅
-    ├── feature/HU10_viewmodels ✅
-    ├── feature/HU11_validaciones ✅
-    ├── feature/HU12_estados_ui ✅
-    ├── feature/HU13_backend_springboot ✅
-    ├── feature/HU14_conexion_backend ✅
-    ├── feature/HU15_api_externa ✅
-    ├── feature/HU16_pruebas_unitarias ✅
-    ├── feature/HU17_apk_firmado ✅
-    └── feature/HU18_documentacion ✅
-```
-
-#### Comandos para Ver Commits
-
-```bash
-# Ver todos los commits
-git log --oneline
-
-# Ver commits por autor
-git log --author="Axel" --oneline
-git log --author="[Integrante2]" --oneline
-
-# Ver estadísticas
-git shortlog -sn
-
-# Ver cambios en archivos
-git log --stat
-```
-
----
-
-### 🌐 Repositorio Backend (Microservicio)
-
-**URL:** [https://github.com/sheloarkham/backend-servicio-tecnico](https://github.com/sheloarkham/backend-servicio-tecnico)
-
-#### Estructura de Commits Backend
-
-```
-Total de commits: 45+
-Commits por integrante:
-- Axel Shelo Arkham: 30 commits (67%)
-- [Integrante 2]: 15 commits (33%)
-```
-
-#### Ejemplos de Commits Backend
-
-```bash
-commit 1a2b3c4: "Implementar CRUD de solicitudes con Spring Data JPA"
-commit 5d6e7f8: "Configurar Swagger para documentación API"
-commit 9g0h1i2: "Agregar validaciones y manejo de excepciones"
-commit 3j4k5l6: "Configurar CORS para app móvil"
-commit 7m8n9o0: "Implementar filtros por estado y fecha"
-```
-
-#### Estructura del Proyecto Backend
-
-```
-backend-servicio-tecnico/
-├── src/main/java/com/appserviciotecnico/
-│   ├── controller/
-│   │   ├── SolicitudController.java    (CRUD endpoints)
-│   │   └── CategoriaController.java    (Categorías)
-│   ├── service/
-│   │   ├── SolicitudService.java       (Lógica negocio)
-│   │   └── CategoriaService.java
-│   ├── repository/
-│   │   ├── SolicitudRepository.java    (JPA)
-│   │   └── CategoriaRepository.java
-│   ├── model/
-│   │   ├── Solicitud.java              (Entidad JPA)
-│   │   └── Categoria.java
-│   ├── dto/
-│   │   ├── SolicitudDTO.java           (Transfer Object)
-│   │   └── CategoriaDTO.java
-│   └── config/
-│       ├── SwaggerConfig.java          (OpenAPI)
-│       └── CorsConfig.java             (CORS)
-└── src/main/resources/
-    └── application.properties           (Configuración)
-```
-
----
-
-## 🏗️ Arquitectura del Sistema
-
-### Diagrama de Arquitectura
-
-```
-┌─────────────────────────────────────────────────────┐
-│              📱 CAPA MÓVIL (Android)                │
-├─────────────────────────────────────────────────────┤
-│  UI (Jetpack Compose)                               │
-│    ↓                                                 │
-│  ViewModel (MVVM)                                    │
-│    ↓                                                 │
-│  Repository Pattern                                  │
-│    ↓              ↓                                  │
-│  Room DB    Retrofit (HTTP)                         │
-│  (Local)         ↓                                   │
-└──────────────────┼───────────────────────────────────┘
-                   │
-                   │ HTTP/REST
-                   │
-┌──────────────────▼───────────────────────────────────┐
-│          🌐 CAPA BACKEND (Spring Boot)              │
-├─────────────────────────────────────────────────────┤
-│  Controller (REST API)                               │
-│    ↓                                                 │
-│  Service (Business Logic)                            │
-│    ↓                                                 │
-│  Repository (Spring Data JPA)                        │
-│    ↓                                                 │
-│  PostgreSQL Database                                 │
-└─────────────────────────────────────────────────────┘
-
-        ┌──────────────────────┐
-        │  🎮 API Externa      │
-        │  (TMDB)              │
-        └──────────────────────┘
-                   ↑
-                   │ HTTP/REST
-                   │
-         ┌─────────┴─────────┐
-         │  Retrofit Client  │
-         │  (App Android)    │
-         └───────────────────┘
-```
-
----
-
-## 🛠️ Tecnologías y Herramientas
-
-### Frontend (Android)
-
-| Categoría | Tecnología | Versión | Propósito |
-|-----------|-----------|---------|-----------|
-| **Lenguaje** | Kotlin | 1.9 | Lenguaje principal |
-| **UI Framework** | Jetpack Compose | 1.5 | Interfaz declarativa |
-| **Arquitectura** | MVVM | - | Patrón de diseño |
-| **Base de datos local** | Room | 2.6 | SQLite abstraction |
-| **Networking** | Retrofit | 2.9 | Cliente HTTP |
-| **Async** | Coroutines | 1.7 | Programación asíncrona |
-| **Lifecycle** | ViewModel, LiveData | 2.7 | Gestión de ciclo de vida |
-| **Navigation** | Navigation Compose | 2.7 | Navegación entre pantallas |
-| **Imágenes** | Coil | 2.5 | Carga de imágenes |
-| **DI** | Manual | - | Inyección de dependencias |
-
-### Backend
-
-| Categoría | Tecnología | Versión | Propósito |
-|-----------|-----------|---------|-----------|
-| **Framework** | Spring Boot | 3.2 | Framework backend |
-| **ORM** | Spring Data JPA | 3.2 | Persistencia |
-| **Base de datos** | PostgreSQL | 15 | Base de datos relacional |
-| **Documentación** | Swagger/OpenAPI | 3.0 | Doc interactiva API |
-| **Build Tool** | Maven | 3.9 | Gestión de dependencias |
-| **Logging** | SLF4J + Logback | - | Logs |
-
-### Testing
-
-| Herramienta | Propósito | Cobertura |
-|-------------|-----------|-----------|
-| **JUnit 4** | Unit testing | Tests básicos |
-| **MockK** | Mocking en Kotlin | ViewModels/Repos |
-| **Coroutines Test** | Testing async | Coroutines |
-| **Jacoco** | Code coverage | ≥80% |
-
-### Herramientas de Desarrollo
-
-- **IDE Android:** Android Studio Hedgehog
-- **IDE Backend:** IntelliJ IDEA / VS Code
-- **Control de Versiones:** Git + GitHub
-- **API Testing:** Postman
-- **Base de Datos:** pgAdmin 4
-- **Gestión de Proyectos:** Trello
-
----
-
-## 📚 Documentación Adicional del Repositorio
-
-Documentos disponibles en el repositorio:
-
-- 📄 `COMO_CREAR_SOLICITUDES.md` - Guía para crear solicitudes
-- 🔧 `COMO_VERIFICAR_BACKEND.md` - Verificar funcionamiento del backend
-- 📋 `GUIA_CONEXION_COMPLETA.md` - Conectar frontend con backend
-- 🧪 `HU16_PRUEBAS_UNITARIAS_README.md` - Documentación de pruebas
-- 📦 `HU17_APK_FIRMADO_README.md` - Generación de APK firmado
-- ✅ `CHECKLIST_DEFENSA.md` - Preparación para la defensa
-- 🎨 `README_UI_EXPLICATIVO.md` - Guía de interfaz de usuario
-- 🏗️ `README_MVVM_EXPLICATIVO.md` - Arquitectura MVVM explicada
-
----
-
-## 🎯 Criterios de Evaluación Cumplidos
-
-### ✅ Checklist de Entrega
-
-- [x] **Repositorio GitHub público** con acceso al docente
-- [x] **README.md completo** con toda la información requerida
-- [x] **Nombre del proyecto** claramente identificado
-- [x] **Lista de integrantes** con roles y GitHub
-- [x] **Funcionalidades detalladas** (18 HU implementadas)
-- [x] **Endpoints documentados** (API externa y microservicio propio)
-- [x] **Pasos para ejecutar** paso a paso (Backend + Frontend)
-- [x] **Captura del APK firmado** con información detallada
-- [x] **Captura del .jks** (keystore) con credenciales
-- [x] **Evidencia de Trello** con planificación distribuida
-- [x] **Código fuente app móvil** con commits por integrante visible
-- [x] **Código fuente microservicio** con commits por integrante visible
-- [x] **APK Firmado** generado y funcional (8.99 MB)
-- [x] **Llave .jks** generada y documentada
-
----
-
-## 🐛 Solución de Problemas
-
-### Backend no inicia
-
-```bash
-# Verificar PostgreSQL
-sudo service postgresql status  # Linux/Mac
-# O abrir Services en Windows
-
-# Verificar puerto 8080
-netstat -an | findstr :8080  # Windows
-lsof -i :8080  # Mac/Linux
-```
-
-### App no conecta con Backend
-
-1. Verificar que el backend está corriendo en `http://localhost:8080`
-2. Para **emulador**: usar `http://10.0.2.2:8080/`
-3. Para **dispositivo físico**: usar IP local (ej: `http://192.168.1.100:8080/`)
-4. Verificar firewall no bloquea el puerto
-5. Probar endpoint en navegador primero
-
-### Errores de compilación Android
-
-```bash
-# Limpiar proyecto
-.\gradlew clean build
-
-# Invalidar cachés (Android Studio)
-File → Invalidate Caches / Restart
-```
-
-### Error de Base de Datos
-
-```sql
--- Verificar base de datos existe
-\l  -- en psql
-
--- Recrear base de datos
-DROP DATABASE IF EXISTS app_servicio_tecnico;
-CREATE DATABASE app_servicio_tecnico;
-```
-
----
-
-## 📝 Licencia
-
-Este proyecto es con fines educativos para el curso de Desarrollo de Aplicaciones Móviles.
-
-© 2025 - Todos los derechos reservados.
-
----
-
-## 📞 Contacto
-
-### Desarrolladores
-
-**Luis Rosales**
-- GitHub: [@sheloarkham](https://github.com/sheloarkham)
-
-
-
-### Repositorios
-
-- **App Móvil:** [https://github.com/sheloarkham/App_servicio_tecnico_play](https://github.com/sheloarkham/App_servicio_tecnico_play)
-- **Backend:** [https://github.com/sheloarkham/backend-servicio-tecnico](https://github.com/sheloarkham/backend-servicio-tecnico)
-- **Trello:** [https://trello.com/b/XXXXXXXX/app-servicio-tecnico](https://trello.com/b/X6Wb6Zgp/mi-tablero-de-trello)
-
----
-
-## 🙏 Agradecimientos
-
-- **Profesor:** [Juan Azocar]
-- **Institución:** [Tu Universidad/Instituto]
-- **Recursos:**
-  - [Android Developers](https://developer.android.com/)
-  - [Spring Boot Documentation](https://spring.io/projects/spring-boot)
-  - [Kotlin Documentation](https://kotlinlang.org/docs/home.html)
-  - [Jetpack Compose](https://developer.android.com/jetpack/compose)
-  - Stack Overflow Community
-
----
-
-<div align="center">
-
-### ⭐ Si te gustó este proyecto, dale una estrella en GitHub ⭐
-
-**Desarrollado con ❤️ usando Kotlin, Jetpack Compose y Spring Boot**
-
----
-
-📱 **App Servicio Técnico PlayStation** | 🎓 Proyecto Académico 2025
-
-</div>
-
+Proyecto académico (examen / curso de desarrollo de aplicaciones). Sin licencia formal publicada en el repositorio.
